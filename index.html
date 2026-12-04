@@ -601,17 +601,52 @@ html,body,header.top,.card,.strip,footer,section.alt,.bnav{transition:background
 #reviewModal input[type=text],#reviewModal select,#reviewModal textarea{width:100%;padding:11px 12px;border:1px solid rgb(var(--ov) / .14);border-radius:11px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
 #reviewModal .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 #reviewModal .ok{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--muted)}
+.rreply{margin:0;padding:10px 12px;border-radius:10px;background:rgba(214,168,78,.10);border-left:3px solid var(--accent);font-size:14px;color:var(--ink2)}
+.rreply b{display:block;font-size:12.5px;color:var(--accent);margin-bottom:2px}
+.rcard .rtext,.rreply span{white-space:pre-line}
+.rcard p.rreply:before{content:none}
+.rv-cnt{display:block;text-align:right;font-size:12px;color:var(--muted);margin-top:3px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#rvSend[disabled],#adminModal button[disabled]{opacity:.6;pointer-events:none}
+#adminModal .mbox{max-width:780px}
+.adm-login{display:grid;gap:10px;margin-top:16px;max-width:380px}
+.adm-in,#adminModal input[type=text],#adminModal input[type=password],#adminModal select,#adminModal textarea{width:100%;padding:11px 12px;border:1px solid rgb(var(--ov) / .14);border-radius:11px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
+.adm-err{color:#c0392b;font-size:14px;margin:0}
+.adm-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:16px 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.adm-bar label{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink2)}
+.adm-bar input[type=checkbox]{width:20px;height:20px}
+.adm-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.adm-tabs .tab{min-height:38px;padding:7px 14px;font-size:14px}
+.adm-list{display:grid;gap:12px}
+.adm-row{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card);display:grid;gap:8px}
+.adm-row.off{opacity:.72;border-style:dashed}
+.adm-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.adm-head b{color:var(--head)}
+.adm-head small{color:var(--muted);font-size:12.5px}
+.badge{font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px}
+.badge.live{background:rgba(37,194,106,.14);color:#1e9b55}
+.badge.hid{background:rgb(var(--ov) / .08);color:var(--muted)}
+.adm-row p{margin:0;color:var(--ink2);font-size:14.5px;white-space:pre-line}
+.adm-acts{display:flex;flex-wrap:wrap;gap:8px}
+.adm-acts button{min-height:40px;padding:7px 14px;font-size:14px}
+.btn-del{background:transparent;color:#c0392b;border:1px solid rgba(192,57,43,.4)}
+.btn-del.armed{background:#c0392b;color:#fff}
+.adm-edit{display:grid;gap:10px}
+.adm-edit .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.adm-edit label{font-size:12.5px;font-weight:600;color:var(--ink2);display:block;margin-bottom:4px}
+.fown{color:inherit;opacity:.75}
+@media (max-width:640px){.adm-edit .two{grid-template-columns:1fr}}
 @media (max-width:980px){.rlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.rlist{grid-template-columns:1fr}#reviewModal .two{grid-template-columns:1fr}.rv-top{padding:18px}}
 </style>
 <section id="reviews">
   <div class="wrap">
-    <div class="sh rv"><div class="k">Client reviews</div><h2>What Our Clients Say</h2><p>Honest feedback from students, scholars and faculty we have worked with.</p></div>
+    <div class="sh rv"><div class="k">Client reviews</div><h2>What Our Clients Say</h2><p>Honest feedback from students, scholars and faculty we have worked with — posted by them, straight onto this website.</p></div>
     <div class="rv-top rv" id="rvTop" hidden>
       <div class="rv-avg"><b id="rvAvg">0.0</b><div><span class="stars" id="rvStars"></span><small id="rvCount"></small></div></div>
       <div class="rv-acts"><button class="btn btn-gold" data-review>Write a review</button><button class="btn btn-line" id="rvAsk" title="Send this link to a client after their work is delivered"><svg data-i="share"></svg>Share review link</button></div>
     </div>
-    <div class="rlist rv" id="rList"></div>
+    <div class="rlist rv" id="rList"><div class="rempty"><p style="margin:0">Loading reviews…</p></div></div>
     <div style="text-align:center;margin-top:20px"><button class="btn btn-line" id="rvMore" hidden>Show all reviews</button></div>
   </div>
 </section>
@@ -619,7 +654,7 @@ html,body,header.top,.card,.strip,footer,section.alt,.bnav{transition:background
 <div class="modal" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="rvTitle"><div class="mbox">
   <button class="x" data-close aria-label="Close">×</button>
   <h3 id="rvTitle">Write a Review</h3>
-  <p style="margin:0;color:var(--muted);font-size:14.5px">Worked with Eesha Writing Services? Tell us how it went. Your review is sent to us on WhatsApp and added to the website after we check it.</p>
+  <p style="margin:0;color:var(--muted);font-size:14.5px">Worked with Eesha Writing Services? Tell us how it went. Your review is posted straight onto our website and app for everyone to read.</p>
   <form class="f" id="reviewForm" novalidate>
     <div><span class="l" style="display:block;font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:2px">Your rating *</span>
       <div class="rate" id="rateBox"></div></div>
@@ -631,10 +666,18 @@ html,body,header.top,.card,.strip,footer,section.alt,.bnav{transition:background
       <div><label class="l" for="rvCollege">College / University</label><input type="text" id="rvCollege" maxlength="80" placeholder="Optional"></div>
       <div><label class="l" for="rvService">Service you took</label><select id="rvService"><option>Final-year project</option><option>Research paper / article support</option><option>Journal publication assistance</option><option>Thesis / PPT</option><option>MATLAB / Python implementation</option><option>Hardware / IoT / Embedded project</option><option>Patent / Book</option><option>Other</option></select></div>
     </div>
-    <div><label class="l" for="rvText">Your review *</label><textarea id="rvText" rows="4" maxlength="600" placeholder="What did we help you with? How was the support, timing and quality?"></textarea></div>
+    <div><label class="l" for="rvText">Your review *</label><textarea id="rvText" rows="4" maxlength="600" placeholder="What did we help you with? How was the support, timing and quality?"></textarea><small class="rv-cnt" id="rvCnt">0 / 600</small></div>
+    <div class="hp" aria-hidden="true"><label for="rvWeb">Leave this empty</label><input type="text" id="rvWeb" tabindex="-1" autocomplete="off"></div>
     <label class="ok"><input type="checkbox" id="rvOk" style="margin-top:3px"> I agree that Eesha Writing Services may publish this review, with my name, on its website and app.</label>
-    <button class="btn btn-wa" type="submit"><svg data-i="wa"></svg>Send review on WhatsApp</button>
+    <button class="btn btn-gold" type="submit" id="rvSend"><svg data-i="send"></svg>Post my review</button>
   </form>
+</div></div>
+
+<div class="modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="admTitle"><div class="mbox">
+  <button class="x" data-close aria-label="Close">×</button>
+  <h3 id="admTitle">Manage reviews</h3>
+  <p style="margin:0;color:var(--muted);font-size:14px">Owner only. Hide, edit, reply to or delete any review. Changes show on the website straight away.</p>
+  <div id="admBody"></div>
 </div></div>
 
 <!-- ============ FAQ ============ -->
@@ -900,7 +943,7 @@ const footer = `
  </div>
  <div class="legal">
   <span>© ${year} Eesha Writing Services. All rights reserved. The name “Eesha Writing Services”, the Eesha logo, and all content and design on this website and app belong to Eesha Writing Services.</span>
-  <span>Academic assistance • Technical support • Publication guidance</span>
+  <span>Academic assistance • Technical support • Publication guidance · <a href="#admin" class="fown" data-admin>Owner</a></span>
  </div>
 </div></footer>
 <a class="fab" href="${waLink('Hello Eesha Writing Services, I would like to enquire about your services.')}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${icon('wa')}</a>
@@ -1283,67 +1326,175 @@ function renderUpdates(list){
 }
 fetch('updates.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(renderUpdates).catch(()=>renderUpdates(DEFAULT_UPDATES));
 
-/* ---------- Client reviews (edit reviews.json on GitHub to publish) ---------- */
+/* ---------- Client reviews: visitors post directly; owner manages at #admin ----------
+   Reviews are stored in your Google Sheet (see README → "Client reviews — one-time setup").
+   The link to it lives in reviews-config.json → "api". */
 (function(){
 const STAR='<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3l-5.5 2.9 1-6.2L3 9.6l6.2-.9z"/>';
 const starSvg=c=>`<svg viewBox="0 0 24 24" class="${c||''}" aria-hidden="true">${STAR}</svg>`;
-const stars=n=>{let h='';for(let i=1;i<=5;i++)h+=starSvg(n>=i-0.25?'':'off');return `<span class="stars" role="img" aria-label="${n} out of 5 stars">${h}</span>`;};
-const fmt=d=>{const [y,m,dd]=String(d||'').split('-').map(Number);return y?new Date(y,(m||1)-1,dd||1).toLocaleDateString('en-IN',{month:'short',year:'numeric'}):'';};
-let all=[],showAll=false;
+const stars=n=>{let h='';for(let i=1;i<=5;i++)h+=starSvg(n>=i-0.25?'':'off');return `<span class="stars" role="img" aria-label="${(+n).toFixed(1)} out of 5 stars">${h}</span>`;};
+const fmt=d=>{const [y,m,dd]=String(d||'').split('-').map(Number);return y?new Date(y,(m||1)-1,dd||1).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'';};
+const G=id=>document.getElementById(id);
+const MSG_OFF='Online reviews are being switched on. Please try again a little later.';
+let API='',all=[],showAll=false,ready=null;
+
+/* talk to the Google Sheet backend */
+const post=o=>fetch(API,{method:'POST',body:JSON.stringify(o)}).then(r=>r.json());
+const getList=()=>fetch(API+'?action=list&t='+Date.now(),{cache:'no-store'}).then(r=>r.json());
+
+/* ----- public list ----- */
+function card(r){
+  const who=[r.course,r.college].filter(Boolean).map(esc).join(' · ');
+  return `<article class="rcard">${stars(r.rating)}${r.service?`<span class="rsvc">${esc(r.service)}</span>`:''}<p class="rtext">${esc(r.text)}</p>
+  ${r.reply?`<p class="rreply"><b>Reply from Eesha Writing Services</b><span>${esc(r.reply)}</span></p>`:''}
+  <div class="rwho"><i>${esc(String(r.name).trim().charAt(0).toUpperCase())}</i><div><b>${esc(r.name)}</b><small>${who}${who&&r.date?' · ':''}${fmt(r.date)}</small></div></div></article>`;
+}
 function render(){
-  const top=document.getElementById('rvTop'),list=document.getElementById('rList'),more=document.getElementById('rvMore');
+  const top=G('rvTop'),list=G('rList'),more=G('rvMore');
   if(!all.length){
     top.hidden=true;more.hidden=true;
-    list.innerHTML=`<div class="rempty"><h3>Be the first to review us</h3><p>Reviews from our clients will appear here. If we have worked on your project, paper or thesis, we would love to hear how it went.</p><div class="rv-acts" style="justify-content:center"><button class="btn btn-gold" data-review>Write a review</button><button class="btn btn-line" data-askreview>${icon('share')}Share review link</button></div></div>`;
+    list.innerHTML=`<div class="rempty"><h3>Be the first to review us</h3><p>Reviews from our clients appear here. If we have worked on your project, paper or thesis, we would love to hear how it went.</p><div class="rv-acts" style="justify-content:center"><button class="btn btn-gold" data-review>Write a review</button><button class="btn btn-line" data-askreview>${icon('share')}Share review link</button></div></div>`;
     return;
   }
   const avg=all.reduce((a,r)=>a+r.rating,0)/all.length;
   top.hidden=false;
-  document.getElementById('rvAvg').textContent=avg.toFixed(1);
-  document.getElementById('rvStars').outerHTML=`<span id="rvStars">${stars(avg)}</span>`;
-  document.getElementById('rvCount').textContent=`Based on ${all.length} client review${all.length>1?'s':''}`;
-  const shown=showAll?all:all.slice(0,6);
-  list.innerHTML=shown.map(r=>{const who=[r.course,r.college].filter(Boolean).map(esc).join(' · ');
-    return `<article class="rcard">${stars(r.rating)}${r.service?`<span class="rsvc">${esc(r.service)}</span>`:''}<p>${esc(r.text)}</p>
-    <div class="rwho"><i>${esc(String(r.name).trim().charAt(0).toUpperCase())}</i><div><b>${esc(r.name)}</b><small>${who}${who&&r.date?' · ':''}${fmt(r.date)}</small></div></div></article>`;}).join('');
+  G('rvAvg').textContent=avg.toFixed(1);
+  G('rvStars').innerHTML=stars(avg);
+  G('rvCount').textContent=`Based on ${all.length} client review${all.length>1?'s':''}`;
+  list.innerHTML=(showAll?all:all.slice(0,6)).map(card).join('');
   more.hidden=all.length<=6||showAll;
 }
-function load(list){
-  all=(Array.isArray(list)?list:[]).filter(r=>r&&r.name&&r.text&&+r.rating>=1&&+r.rating<=5)
+function tidy(list){
+  return (Array.isArray(list)?list:[]).filter(r=>r&&r.name&&r.text&&+r.rating>=1&&+r.rating<=5&&r.status!=='hidden')
     .map(r=>({...r,rating:Math.round(+r.rating)})).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
-  render();
 }
-fetch('reviews.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(load).catch(()=>load([]));
-document.getElementById('rvMore').addEventListener('click',()=>{showAll=true;render();});
+async function loadPublic(){
+  let list=null;
+  if(API){try{const d=await getList();if(d&&d.ok)list=d.reviews;}catch(e){}}
+  if(!list){try{const r=await fetch('reviews.json',{cache:'no-store'});list=r.ok?await r.json():[];}catch(e){list=[];}}
+  all=tidy(list);render();
+}
+ready=(async()=>{
+  try{const r=await fetch('reviews-config.json',{cache:'no-store'});if(r.ok){const c=await r.json();API=String(c.api||'').trim();}}catch(e){}
+  if(!/^https:\/\/\S+$/.test(API))API='';
+  await loadPublic();
+})();
+G('rvMore').addEventListener('click',()=>{showAll=true;render();});
 
-// rating stars in the form
-const rb=document.getElementById('rateBox');
-rb.innerHTML=[5,4,3,2,1].map(n=>`<input type="radio" name="rvRate" id="rvR${n}" value="${n}"><label for="rvR${n}" title="${n} star${n>1?'s':''}">${starSvg()}</label>`).join('');
-
+/* ----- write a review ----- */
+G('rateBox').innerHTML=[5,4,3,2,1].map(n=>`<input type="radio" name="rvRate" id="rvR${n}" value="${n}"><label for="rvR${n}" title="${n} star${n>1?'s':''}">${starSvg()}</label>`).join('');
+G('rvText').addEventListener('input',e=>{G('rvCnt').textContent=`${e.target.value.length} / 600`;});
 const openReview=()=>openModal('#reviewModal');
 const askLink=()=>share('Thank you for choosing Eesha Writing Services! It would mean a lot if you could take a minute to share your experience here:',LINKS.website+'#write-review');
 document.addEventListener('click',e=>{
   if(e.target.closest('[data-review]')){e.preventDefault();openReview();}
   if(e.target.closest('[data-askreview]')){e.preventDefault();askLink();}
+  if(e.target.closest('[data-admin]')){e.preventDefault();openAdmin();}
 });
-document.getElementById('rvAsk').addEventListener('click',askLink);
-const chk=()=>{if(location.hash==='#write-review'){setTimeout(openReview,document.getElementById('splash')?2100:150);}};
+G('rvAsk').addEventListener('click',askLink);
+const chk=()=>{
+  const d=document.getElementById('splash')?2100:150;
+  if(location.hash==='#write-review')setTimeout(openReview,d);
+  if(location.hash==='#admin')setTimeout(openAdmin,d);
+};
 chk();window.addEventListener('hashchange',chk);
 
-document.getElementById('reviewForm').addEventListener('submit',e=>{
+G('reviewForm').addEventListener('submit',async e=>{
   e.preventDefault();
-  const v=id=>document.getElementById(id).value.trim();
+  const v=id=>G(id).value.trim();
   const rating=(document.querySelector('input[name="rvRate"]:checked')||{}).value;
   if(!rating){toast('Please choose a star rating');return;}
-  if(!v('rvName')){toast('Please enter your name');document.getElementById('rvName').focus();return;}
-  if(v('rvText').length<10){toast('Please write a few words about your experience');document.getElementById('rvText').focus();return;}
-  if(!document.getElementById('rvOk').checked){toast('Please tick the permission box');return;}
-  const d=new Date(),date=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-  const rec={name:v('rvName'),course:v('rvLevel'),college:v('rvCollege'),service:v('rvService'),rating:+rating,text:v('rvText'),date};
-  const msg=`⭐ New review for Eesha Writing Services\n\nName: ${rec.name}\nI am: ${rec.course}\nCollege: ${rec.college||'-'}\nService: ${rec.service}\nRating: ${'★'.repeat(rec.rating)}${'☆'.repeat(5-rec.rating)} (${rec.rating}/5)\n\nReview: ${rec.text}\n\n✔ Permission given to publish on the website.\n\n— For the website (reviews.json) —\n${JSON.stringify(rec)}`;
-  openUrl(`https://wa.me/${CONFIG.phone}?text=${encodeURIComponent(msg)}`);
-  closeModals();e.target.reset();toast('Thank you! Please tap Send in WhatsApp');
-  if(location.hash==='#write-review')history.replaceState(null,'',location.pathname+'#reviews');
+  if(!v('rvName')){toast('Please enter your name');G('rvName').focus();return;}
+  if(v('rvText').length<10){toast('Please write a few words about your experience');G('rvText').focus();return;}
+  if(!G('rvOk').checked){toast('Please tick the permission box');return;}
+  await ready;
+  if(!API){toast(MSG_OFF);return;}
+  const btn=G('rvSend'),old=btn.innerHTML;btn.disabled=true;btn.textContent='Posting…';
+  try{
+    const d=await post({action:'submit',name:v('rvName'),course:v('rvLevel'),college:v('rvCollege'),service:v('rvService'),rating:+rating,text:v('rvText'),consent:true,website:v('rvWeb')});
+    if(!d||!d.ok)throw new Error((d&&d.error)||'');
+    closeModals();e.target.reset();G('rvCnt').textContent='0 / 600';
+    if(d.review&&d.review.status==='published'){all=tidy([d.review,...all.filter(x=>x.id!==d.review.id)]);render();toast('Thank you! Your review is now live');}
+    else toast('Thank you! Your review will appear after a quick check');
+    if(location.hash==='#write-review')history.replaceState(null,'',location.pathname+'#reviews');
+    G('reviews').scrollIntoView({behavior:'smooth'});
+  }catch(err){
+    toast(err.message||'Could not post right now. Please check your internet and try again.');
+  }finally{btn.disabled=false;btn.innerHTML=old;}
+});
+
+/* ----- owner panel (website link + #admin, or "Owner" in the footer) ----- */
+let pw='',adm=[],filter='all',editing=null;
+try{pw=sessionStorage.getItem('eeshaOwner')||'';}catch(e){}
+const body=()=>G('admBody');
+const savePw=p=>{pw=p;try{p?sessionStorage.setItem('eeshaOwner',p):sessionStorage.removeItem('eeshaOwner');}catch(e){}};
+async function openAdmin(){
+  openModal('#adminModal');
+  body().innerHTML='<p style="color:var(--muted);margin-top:16px">Loading…</p>';
+  await ready;
+  if(!API){body().innerHTML=`<p class="adm-err" style="margin-top:16px">The reviews database is not connected yet. Follow “Client reviews — one-time setup” in README.md, then put the Web app link into reviews-config.json.</p>`;return;}
+  pw?refresh():showLogin();
+}
+function showLogin(err){
+  body().innerHTML=`<form class="adm-login" id="admLogin"><label for="admPw" style="font-size:13px;font-weight:600;color:var(--ink2)">Owner password</label>
+  <input class="adm-in" type="password" id="admPw" autocomplete="current-password" required>
+  ${err?`<p class="adm-err">${esc(err)}</p>`:''}<button class="btn btn-gold" type="submit">Log in</button></form>`;
+  const f=G('admLogin');setTimeout(()=>G('admPw').focus(),50);
+  f.addEventListener('submit',e=>{e.preventDefault();const p=G('admPw').value;if(!p)return;savePw(p);refresh();});
+}
+async function call(o){
+  const d=await post({...o,password:pw});
+  if(d&&d.auth===false){savePw('');showLogin(d.error);throw new Error('auth');}
+  if(!d||!d.ok)throw new Error((d&&d.error)||'Something went wrong');
+  return d;
+}
+async function refresh(){
+  try{const d=await call({action:'adminList'});adm=d.reviews||[];drawAdmin(d.autoPublish);}
+  catch(e){if(e.message!=='auth')body().innerHTML=`<p class="adm-err" style="margin-top:16px">${esc(e.message||'Could not connect. Check your internet and try again.')}</p>`;}
+}
+function drawAdmin(auto){
+  const live=adm.filter(r=>r.status==='published').length,hid=adm.length-live;
+  const rows=adm.filter(r=>filter==='all'||(filter==='live'?r.status==='published':r.status!=='published'));
+  body().innerHTML=`<div class="adm-bar"><label><input type="checkbox" id="admAuto" ${auto?'checked':''}> New reviews go live instantly</label>
+    <span style="display:flex;gap:8px"><button class="btn btn-line" data-a="reload">Refresh</button><button class="btn btn-line" data-a="logout">Log out</button></span></div>
+  <p style="margin:-4px 0 12px;font-size:13px;color:var(--muted)">${auto?'Visitors’ reviews appear on the website at once. Untick to check each review before it goes live.':'New reviews wait here as “Hidden” until you press Show.'}</p>
+  <div class="adm-tabs">${[['all',`All (${adm.length})`],['live',`Live (${live})`],['hid',`Hidden (${hid})`]].map(([k,t])=>`<button class="tab${filter===k?' on':''}" data-f="${k}">${t}</button>`).join('')}</div>
+  <div class="adm-list">${rows.length?rows.map(r=>editing===r.id?editRow(r):viewRow(r)).join(''):'<p style="color:var(--muted)">No reviews here yet.</p>'}</div>`;
+  G('admAuto').addEventListener('change',async e=>{const on=e.target.checked;try{await call({action:'setAuto',value:on});drawAdmin(on);toast(on?'New reviews will go live instantly':'New reviews will wait for your approval');}catch(err){e.target.checked=!on;if(err.message!=='auth')toast(err.message);}});
+}
+const viewRow=r=>`<div class="adm-row${r.status==='published'?'':' off'}" data-id="${esc(r.id)}">
+  <div class="adm-head">${stars(r.rating)}<b>${esc(r.name)}</b><span class="badge ${r.status==='published'?'live">Live':'hid">Hidden'}</span><small>${esc([r.course,r.college,r.service].filter(Boolean).join(' · '))} · ${fmt(r.date)}</small></div>
+  <p>${esc(r.text)}</p>${r.reply?`<p class="rreply"><b>Your reply</b><span>${esc(r.reply)}</span></p>`:''}
+  <div class="adm-acts"><button class="btn btn-line" data-a="toggle">${r.status==='published'?'Hide':'Show on website'}</button><button class="btn btn-line" data-a="edit">Edit / Reply</button><button class="btn btn-del" data-a="del">Delete</button></div></div>`;
+const editRow=r=>`<div class="adm-row" data-id="${esc(r.id)}"><div class="adm-edit">
+  <div class="two"><div><label for="eN">Name</label><input type="text" id="eN" maxlength="60" value="${esc(r.name)}"></div>
+  <div><label for="eR">Rating</label><select id="eR">${[5,4,3,2,1].map(n=>`<option value="${n}"${n===+r.rating?' selected':''}>${n} star${n>1?'s':''}</option>`).join('')}</select></div></div>
+  <div class="two"><div><label for="eC">You are / Course</label><input type="text" id="eC" maxlength="40" value="${esc(r.course||'')}"></div>
+  <div><label for="eU">College / University</label><input type="text" id="eU" maxlength="80" value="${esc(r.college||'')}"></div></div>
+  <div><label for="eT">Review</label><textarea id="eT" rows="4" maxlength="600">${esc(r.text)}</textarea></div>
+  <div><label for="eP">Your reply (shown under the review — leave empty for none)</label><textarea id="eP" rows="2" maxlength="400">${esc(r.reply||'')}</textarea></div>
+  <div class="adm-acts"><button class="btn btn-gold" data-a="save">Save</button><button class="btn btn-line" data-a="cancel">Cancel</button></div></div></div>`;
+G('adminModal').addEventListener('click',async e=>{
+  const f=e.target.closest('[data-f]');if(f){filter=f.dataset.f;editing=null;drawAdmin(G('admAuto').checked);return;}
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const a=b.dataset.a,row=b.closest('[data-id]'),id=row&&row.dataset.id,r=adm.find(x=>x.id===id);
+  if(a==='logout'){savePw('');showLogin();return;}
+  if(a==='reload'){refresh();return;}
+  if(a==='edit'){editing=id;drawAdmin(G('admAuto').checked);return;}
+  if(a==='cancel'){editing=null;drawAdmin(G('admAuto').checked);return;}
+  if(a==='del'&&!b.classList.contains('armed')){b.classList.add('armed');b.textContent='Tap again to delete';setTimeout(()=>{if(b.isConnected){b.classList.remove('armed');b.textContent='Delete';}},4000);return;}
+  b.disabled=true;
+  try{
+    if(a==='toggle')await call({action:'update',id,fields:{status:r.status==='published'?'hidden':'published'}});
+    if(a==='del')await call({action:'delete',id});
+    if(a==='save'){
+      const fields={name:G('eN').value.trim(),rating:+G('eR').value,course:G('eC').value.trim(),college:G('eU').value.trim(),text:G('eT').value.trim(),reply:G('eP').value.trim()};
+      if(!fields.name||!fields.text){toast('Name and review cannot be empty');b.disabled=false;return;}
+      await call({action:'update',id,fields});editing=null;
+    }
+    toast(a==='del'?'Review deleted':a==='save'?'Saved':r.status==='published'?'Hidden from the website':'Now showing on the website');
+    await refresh();loadPublic();
+  }catch(err){if(err.message!=='auth'){toast(err.message);b.disabled=false;}}
 });
 })();
 

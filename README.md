@@ -1,7 +1,7 @@
 # Eesha Writing Services — Website, Mobile App & Desktop App
 © Eesha Writing Services. All rights reserved.
 
-Light & dark themes (tap the moon / sun button at the top). All files sit in ONE folder, with no sub-folders. Each page has its logo, images, QR code and styling built in, so nothing can go missing.
+Light & dark themes (tap the moon / sun button at the top). All files sit in ONE folder, with no sub-folders. (The file reviews-backend-Code.gs is for the Google Sheet setup; uploading it to GitHub too is harmless.) Each page has its logo, images, QR code and styling built in, so nothing can go missing.
 
 ## Your three links
 - Website: https://eeshawritingservic.github.io/Eesha-Project-Services/
@@ -37,21 +37,38 @@ Once the website is live, open **pwabuilder.com**, paste the website link, then 
 ## Light / dark theme
 The website and app open in the soft **light** theme. Visitors can tap the **moon** button (top bar) to switch to **dark**, and the **sun** button to go back. Each phone or computer remembers its own choice.
 
-## Client reviews
-**Ask a client for a review** (after their work is delivered): send them this link on WhatsApp —
-https://eeshawritingservic.github.io/Eesha-Project-Services/index.html#write-review
-(or tap **Share review link** in the Reviews section). The review form opens straight away.
+## Client reviews — posted directly on the website and app
+Visitors tap **Write a review**, choose stars, type their review and press **Post my review**. It appears on the website and app **at once** for everyone to see. Nothing goes to WhatsApp.
 
-**When a review arrives** on your WhatsApp, the message ends with one line starting with `{"name":`.
-To publish it:
-1. On GitHub, open `reviews.json` → ✏️ (Edit).
-2. Paste that line inside the square brackets. Put a comma between reviews. Example with two:
-```
-[
-{"name":"First client","course":"M.Tech student","college":"","service":"Thesis / PPT","rating":5,"text":"Their words here","date":"2026-12-10"},
-{"name":"Second client","course":"PhD scholar","college":"","service":"Other","rating":4,"text":"Their words here","date":"2026-12-12"}
-]
-```
-3. **Commit changes**. The review, star rating and average score appear on the website and app within about 2 minutes.
+The reviews are saved in a **Google Sheet that only you own**. You control them from the **Owner panel**:
+- Open https://eeshawritingservic.github.io/Eesha-Project-Services/#admin (or tap **Owner** at the very bottom of the website) and enter your owner password.
+- For each review: **Hide** / **Show on website**, **Edit / Reply** (fix the name, stars or text, or add a reply that shows under the review), **Delete** (tap twice).
+- Tick or untick **New reviews go live instantly**. Untick it if you want to check each review before it is shown.
+- You can also edit or delete rows directly in the Google Sheet. In the *status* column, `hidden` hides a review; anything else shows it.
 
-Only publish reviews that real clients sent you, with their permission (the form asks for it). To remove a review, delete its line from `reviews.json`.
+**Ask a client for a review:** send them https://eeshawritingservic.github.io/Eesha-Project-Services/index.html#write-review (or tap **Share review link** in the Reviews section).
+
+### Client reviews — one-time setup (about 10 minutes)
+You do this once. Until it is done, the website shows the reviews section but cannot accept new reviews yet.
+
+**A. Create the Google Sheet and its script**
+1. Sign in to Google with the account that should own the reviews. Go to **sheets.new** to make a new blank sheet. Name it **Eesha Reviews**.
+2. In the sheet: **Extensions → Apps Script**.
+3. Delete everything in the `Code.gs` box. Open the file **reviews-backend-Code.gs** (it is in this folder), copy all of it and paste it in.
+4. Near the top, change `const ADMIN_PASSWORD = 'CHANGE-ME';` to your own password, for example `'Eesha@Kalikiri2026'`. Use at least 6 characters and keep it secret. This is your Owner panel password.
+5. Click the **Save** icon (💾).
+
+**B. Publish the script as a web app**
+1. Click **Deploy → New deployment**. Click the ⚙ gear next to "Select type" and choose **Web app**.
+2. Set **Execute as: Me** and **Who has access: Anyone**. Click **Deploy**.
+3. Google asks for permission. Click **Authorize access** and choose your account. If you see "Google hasn't verified this app", click **Advanced → Go to (project name) (unsafe)** → **Allow**. This is normal for your own script.
+4. Copy the **Web app URL**. It looks like `https://script.google.com/macros/s/AKfy..../exec`.
+
+**C. Connect it to the website**
+1. On GitHub, open **reviews-config.json** → ✏️ (Edit).
+2. Paste the link between the quotes: `"api": "https://script.google.com/macros/s/AKfy..../exec"`
+3. **Commit changes**. Wait 2 minutes, then open the website and post a test review. You can delete it afterwards from the Owner panel.
+
+**If you change the script later** (for example to change your password): in Apps Script click **Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy**. The web app link stays the same.
+
+Only real clients should post reviews. Never write reviews yourself in a client's name.

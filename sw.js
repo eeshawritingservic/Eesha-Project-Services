@@ -1,6 +1,6 @@
 /* Eesha Writing Services — service worker (offline + installable app).
    When you change index.html, bump VERSION so installed apps pick up the new copy. */
-const VERSION = 'eesha-v4-light';
+const VERSION = 'eesha-v5-themes-reviews';
 const SHELL = [
   './', './index.html', './mobile.html', './desktop.html', './policies.html',
   './manifest.webmanifest', './icon-192.png', './icon-512.png', './favicon.png', './apple-touch-icon.png'

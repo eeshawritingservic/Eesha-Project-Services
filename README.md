@@ -1,7 +1,7 @@
 # Eesha Writing Services — Website, Mobile App & Desktop App
 © Eesha Writing Services. All rights reserved.
 
-All 15 files sit in ONE folder, with no sub-folders. Each page has its logo, images, QR code and styling built in, so nothing can go missing.
+Soft light theme (ivory background, dark slate text, muted gold) — easy on the eyes. All files sit in ONE folder, with no sub-folders. Each page has its logo, images, QR code and styling built in, so nothing can go missing.
 
 ## Your three links
 - Website: https://eeshawritingservic.github.io/Eesha-Project-Services/

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Install the Eesha Desktop App — Windows, Mac &amp; Linux</title>
+<meta name="description" content="Install the Eesha Writing Services desktop app on Windows, Mac or Linux — its own window, Start menu and taskbar icon.">
+<meta name="theme-color" content="#070d1b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta property="og:title" content="Install the Eesha Writing Services Desktop App">
+<meta property="og:image" content="https://eeshawritingservic.github.io/Eesha-Project-Services/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+.ih{padding:56px 0 70px;background:radial-gradient(ellipse 60% 70% at 75% 40%,rgba(91,141,239,.14),transparent 60%),radial-gradient(ellipse 50% 60% at 10% 0%,rgba(214,168,78,.10),transparent 60%)}
+.ih .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
+.ih h1{font:600 clamp(38px,5.2vw,58px)/1.04 var(--serif);color:#fff;margin:14px 0 14px;text-wrap:balance}
+.ih .lead{color:var(--ink2);font-size:18px;margin:0 0 24px;max-width:540px}
+.facts{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;color:var(--muted);font-size:14px}
+.facts span{display:flex;gap:7px;align-items:center}.facts svg{width:17px;height:17px;color:var(--green)}
+.mon{width:100%;max-width:520px;margin:0 auto}
+.scr{aspect-ratio:16/10;border-radius:14px;border:10px solid #1a2438;background:#070d1b;box-shadow:0 40px 80px rgba(0,0,0,.6);overflow:hidden;position:relative}
+.win{position:absolute;inset:8% 10% 18% 10%;border-radius:10px;background:var(--card);border:1px solid var(--line2);box-shadow:0 20px 40px rgba(0,0,0,.5);overflow:hidden}
+.win .tb{height:26px;background:#0b1528;display:flex;align-items:center;gap:7px;padding:0 10px;font-size:11px;color:var(--ink2)}
+.win .tb img{width:14px;height:14px;border-radius:3px}
+.win .tb i{margin-left:auto;display:flex;gap:6px}.win .tb i b{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.18)}
+.win .bd{padding:16px;display:grid;gap:8px}
+.win .bd span{height:9px;border-radius:4px;background:rgba(255,255,255,.08)}
+.win .bd span:first-child{width:60%;height:14px;background:linear-gradient(90deg,var(--gold-d),var(--gold-l))}
+.task{position:absolute;left:0;right:0;bottom:0;height:13%;background:rgba(14,25,47,.95);display:flex;gap:10px;align-items:center;justify-content:center}
+.task i{width:24px;height:24px;border-radius:6px;background:rgba(255,255,255,.1)}
+.task img{width:28px;height:28px;border-radius:7px;box-shadow:0 0 0 2px var(--gold)}
+.stand{width:22%;height:34px;margin:0 auto;background:linear-gradient(#1a2438,#111a2c);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
+.howto{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.num{width:34px;height:34px;border-radius:50%;background:var(--gold);color:#1b1203;font-weight:700;display:grid;place-items:center;margin-bottom:12px}
+.howto h3{font-size:16.5px}
+.tip{max-width:860px;margin:26px auto 0;display:flex;gap:12px;background:rgba(91,141,239,.08);border:1px solid rgba(91,141,239,.25);border-radius:14px;padding:15px 18px;color:var(--ink2);font-size:14.5px}
+.tip svg{width:22px;height:22px;color:#8fb2ff;flex-shrink:0;margin-top:2px}
+@media (max-width:980px){.howto{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){.ih .wrap{grid-template-columns:1fr}}
+@media (max-width:520px){.howto{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="desktop">
+<div id="siteHeader"></div>
+<main>
+<section class="ih">
+  <div class="wrap">
+    <div>
+      <span class="k">Desktop app · Windows, Mac &amp; Linux</span>
+      <h1>Eesha on your computer, <span class="gold">in its own window.</span></h1>
+      <p class="lead">Install Eesha Writing Services as a desktop app — it opens in its own clean window and appears in your Start menu, taskbar or Dock. Free, lightweight, and always up to date.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <button class="btn btn-gold" data-install><svg data-i="download"></svg>Install on this computer</button>
+        <button class="btn btn-line" data-share="https://eeshawritingservic.github.io/Eesha-Project-Services/desktop.html"><svg data-i="share"></svg>Share</button>
+      </div>
+      <div class="facts"><span><svg data-i="shield"></svg>No downloads to unzip</span><span><svg data-i="bolt"></svg>Auto-updates</span><span><svg data-i="lock"></svg>Uninstall anytime</span></div>
+    </div>
+    <div class="mon" aria-hidden="true">
+      <div class="scr"><div class="win"><div class="tb"><img src="icons/icon-192.png" alt="">Eesha Writing Services<i><b></b><b></b><b></b></i></div><div class="bd"><span></span><span></span><span style="width:80%"></span><span style="width:70%"></span><span style="width:85%"></span></div></div>
+        <div class="task"><i></i><i></i><img src="icons/icon-192.png" alt=""><i></i><i></i></div></div>
+      <div class="stand"></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="sh"><div class="k">How to install</div><h2>Install in four steps</h2><p id="detected">Choose your computer:</p></div>
+    <div class="tabs" id="dtabs"><button class="tab on" data-os="win">Windows (Chrome / Edge)</button><button class="tab" data-os="mac">Mac</button><button class="tab" data-os="linux">Linux / Chromebook</button></div>
+    <div class="howto" id="howto"></div>
+    <div class="tip"><svg data-i="sparkle"></svg><div><b style="color:#fff">Tip:</b> after installing, right-click the Eesha icon in your taskbar and choose <b>Pin to taskbar</b> (Windows) or <b>Options → Keep in Dock</b> (Mac). To uninstall, open the app → ⋮ menu → <b>Uninstall Eesha Writing Services</b>.</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="text-align:center">
+    <h2 class="h2" style="font-size:34px">Want Eesha on your phone too?</h2>
+    <p style="color:var(--muted);margin:0 0 18px">Scan the code with your phone camera, or share the mobile link.</p>
+    <img src="icons/qr-mobile.png" alt="QR code for the mobile app" style="width:170px;border-radius:16px;margin:0 auto 18px">
+    <a class="btn btn-line" href="mobile.html"><svg data-i="mobile"></svg>Mobile app guide</a>
+  </div>
+</section>
+</main>
+<div id="siteFooter"></div>
+<script src="app.js"></script>
+<script>
+{
+const {$,$$}=window.Eesha;
+const S={
+  win:[['Open in Chrome or Edge','Open this page in Google Chrome or Microsoft Edge on your Windows PC.'],['Click Install','Click the gold “Install on this computer” button — or the install icon ⊕ at the right of the address bar.'],['Confirm','Click “Install” in the pop-up. Eesha opens in its own window.'],['Find it anytime','Eesha is now in your Start menu and can be pinned to the taskbar and desktop.']],
+  mac:[['Open the page','Use Chrome or Edge — or Safari on macOS Sonoma (14) or later.'],['Install','Chrome / Edge: click the install icon in the address bar. Safari: File menu → “Add to Dock”.'],['Confirm','Click “Install” or “Add”. Eesha opens as its own app.'],['Find it anytime','Eesha appears in Launchpad and the Applications folder — keep it in your Dock.']],
+  linux:[['Open in Chrome','Open this page in Google Chrome or Chromium.'],['Click Install','Click the gold button above, or the install icon in the address bar.'],['Confirm','Click “Install”.'],['Find it anytime','Eesha appears in your app launcher / Chromebook shelf.']]
+};
+function show(os){$$('#dtabs .tab').forEach(t=>t.classList.toggle('on',t.dataset.os===os));$('#howto').innerHTML=S[os].map(([h,p],i)=>`<div class="card"><div class="num">${i+1}</div><h3>${h}</h3><p>${p}</p></div>`).join('');}
+$('#dtabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)show(b.dataset.os);});
+const ua=navigator.userAgent, os=/Mac/i.test(ua)?'mac':/Linux|CrOS/i.test(ua)&&!/Android/i.test(ua)?'linux':'win';
+show(os);
+$('#detected').textContent={win:'We detected Windows — steps below.',mac:'We detected a Mac — steps below.',linux:'We detected Linux / Chromebook — steps below.'}[os];
+}
+</script>
+</body>
+</html>

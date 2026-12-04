@@ -1,50 +1,35 @@
 # Eesha Writing Services — Website, Mobile App & Desktop App
-
 © Eesha Writing Services. All rights reserved.
 
-## Your three links (live after Step 1)
-| What | Link |
-|---|---|
-| Website | https://eeshawritingservic.github.io/Eesha-Project-Services/ |
-| Mobile app (Android & iPhone) | https://eeshawritingservic.github.io/Eesha-Project-Services/mobile.html |
-| Desktop app (Windows, Mac, Linux) | https://eeshawritingservic.github.io/Eesha-Project-Services/desktop.html |
+All 15 files sit in ONE folder, with no sub-folders. Each page has its logo, images, QR code and styling built in, so nothing can go missing.
 
-## Step 1 — Put it online (once, about 3 minutes)
-1. Sign in at github.com and open your repository **Eesha-Project-Services**.
-2. Click **Add file → Upload files**.
-3. Unzip this package on your computer, then drag **all files and the `icons` folder** into the upload box (it replaces your old `index.html`).
-4. Click **Commit changes**. Wait 1–2 minutes, then open the website link above.
+## Your three links
+- Website: https://eeshawritingservic.github.io/Eesha-Project-Services/
+- Mobile app: https://eeshawritingservic.github.io/Eesha-Project-Services/mobile.html
+- Desktop app: https://eeshawritingservic.github.io/Eesha-Project-Services/desktop.html
 
-## Step 2 — Install on your phone
+They work after Step 1. The app can only be installed from these https links. It cannot be installed from the zip file or from a chat preview.
+
+## Step 1 — Upload to GitHub (once)
+1. Unzip this file.
+2. Go to github.com → your repository **Eesha-Project-Services** → **Add file → Upload files**.
+3. Select ALL the files (Ctrl+A on a computer, or tap each file on a phone) and drop them in.
+4. Click **Commit changes**. Wait 2 minutes.
+5. Open the website link and press **Ctrl+F5** (on a phone, close and reopen the tab) to see the new version.
+
+## Step 2 — Install on a mobile phone
 - **Android:** open the mobile link in **Chrome** → tap **Install on this phone** → **Install**.
-- **iPhone:** open the mobile link in **Safari** → Share ⬆ → **Add to Home Screen** → **Add**.
-- Opened from WhatsApp? First choose **Open in Chrome / Open in Safari**.
+  If you don't see the button: tap **⋮** (top-right) → **Install app** / **Add to Home screen**.
+- **iPhone:** open the mobile link in **Safari** → **Share** ⬆ → **Add to Home Screen** → **Add**.
+- If the link was opened inside WhatsApp, first tap ⋮ → **Open in Chrome** (or **Open in Safari**).
 
-## Step 3 — Install on your computer
-- **Windows:** open the desktop link in **Chrome or Edge** → click **Install on this computer** → **Install**. Right-click the taskbar icon → **Pin to taskbar**.
-- **Mac:** Chrome/Edge → install icon in the address bar; or Safari (macOS 14+) → **File → Add to Dock**.
+## Step 3 — Install on a desktop
+- **Windows:** open the desktop link in **Chrome or Edge** → **Install on this computer** → **Install**.
+  Then right-click the Eesha icon in the taskbar → **Pin to taskbar**.
+- **Mac:** Chrome/Edge → install icon in the address bar. Or Safari (macOS 14+) → **File → Add to Dock**.
 
-## Share with others
-Tap **Share** anywhere in the app. Pick Website, Mobile app or Desktop app, then send by WhatsApp, Telegram, Facebook, LinkedIn, X, Email, SMS or Copy link.
+## Daily updates
+On GitHub, open `updates.json` → ✏️ → add a new block at the top → **Commit**.
 
-## Post a daily update
-Open `updates.json` on GitHub → ✏️ → add a new block at the top and commit:
-```json
-  {
-    "date": "2026-12-05",
-    "tag": "Offer",
-    "title": "Your headline",
-    "text": "Short description.",
-    "link": "https://optional-link"
-  },
-```
-Keep the commas between blocks. Updates from the last 3 days show a red NEW badge.
-
-## Change your details
-- Phone, email, address, hours: top of `app.js` (`CONFIG`).
-- Services and sample project titles: `data.js`.
-- Policies (ethics, terms, privacy, payments, copyright): `policies.html`.
-- After editing any file, change `eesha-v2` to `eesha-v3` in `sw.js` so installed apps refresh.
-
-## Optional: Play Store / Microsoft Store packages
-Once the website is live, go to **pwabuilder.com**, paste the website link, and click **Package for stores** → Android (APK / AAB) or Windows. This uses the same app.
+## Optional: Play Store / Microsoft Store files
+Once the website is live, open **pwabuilder.com**, paste the website link, then choose **Package for stores** → Android or Windows.

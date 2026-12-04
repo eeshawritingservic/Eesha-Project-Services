@@ -1,11 +1,9 @@
 /* Eesha Writing Services — service worker (offline + installable app).
    When you change index.html, bump VERSION so installed apps pick up the new copy. */
-const VERSION = 'eesha-v2';
+const VERSION = 'eesha-v3';
 const SHELL = [
   './', './index.html', './mobile.html', './desktop.html', './policies.html',
-  './styles.css', './app.js', './data.js', './manifest.webmanifest', './poster.jpg',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/favicon.png', './icons/logo.svg',
-  './icons/qr.png', './icons/qr-mobile.png'
+  './manifest.webmanifest', './icon-192.png', './icon-512.png', './favicon.png', './apple-touch-icon.png'
 ];
 
 self.addEventListener('install', (e) => {
